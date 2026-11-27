@@ -25,6 +25,7 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contacts">Contacts</a></li>
             </ul>
+            <a class="nav-cv-button" href="My%20CV/Miguel_Ponce_Isles_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Miguel Ponce Isles CV PDF in a new tab">CV Portfolio</a>
         </nav>
     </header>
 
@@ -273,14 +274,6 @@
                         </div>
                     </article>
 
-                    <article class="project-card">
-                        <img src="assets/project-3.jpg" alt="Mobile interface project preview">
-                        <div class="project-content">
-                            <h3>Mobile Interface</h3>
-                            <p>A mobile app interface concept made to practice layout spacing, image placement, and user-friendly screens.</p>
-                            <a href="#projects" class="project-link">Read More</a>
-                        </div>
-                    </article>
                 </div>
             </div>
         </section>
@@ -362,14 +355,22 @@
                     <form class="contact-form" id="contact-form">
                         <h3>Send a Direct Message</h3>
                         <p>Write your message below and it will open in your email app, ready to send.</p>
-                        <label for="contact-name">Your Name <span aria-hidden="true">*</span></label>
-                        <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Name" required>
-                        <label for="contact-email">Your Email Address <span aria-hidden="true">*</span></label>
-                        <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
-                        <label for="contact-subject">Subject</label>
-                        <input id="contact-subject" name="subject" type="text" placeholder="What would you like to talk about?">
-                        <label for="contact-message">Message <span aria-hidden="true">*</span></label>
-                        <textarea id="contact-message" name="message" rows="5" placeholder="Type your message..." required></textarea>
+                        <div class="contact-field">
+                            <label for="contact-name">Your Name <span aria-hidden="true">*</span></label>
+                            <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Name" required>
+                        </div>
+                        <div class="contact-field">
+                            <label for="contact-email">Your Email Address <span aria-hidden="true">*</span></label>
+                            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+                        </div>
+                        <div class="contact-field contact-field-wide">
+                            <label for="contact-subject">Subject</label>
+                            <input id="contact-subject" name="subject" type="text" placeholder="What would you like to talk about?">
+                        </div>
+                        <div class="contact-field contact-field-wide">
+                            <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+                            <textarea id="contact-message" name="message" rows="4" placeholder="Type your message..." required></textarea>
+                        </div>
                         <button type="submit">Send Message <span aria-hidden="true">➤</span></button>
                     </form>
                 </div>

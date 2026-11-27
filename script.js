@@ -74,3 +74,25 @@ if (contactForm) {
         window.location.href = mailto;
     });
 }
+
+const clickMotionTriggers = document.querySelectorAll(
+    ".certificate-card, .project-link, .nav-cv-button, .contact-form button"
+);
+
+clickMotionTriggers.forEach((trigger) => {
+    const motionTarget = trigger.matches(".project-link")
+        ? trigger.closest(".project-card")
+        : trigger;
+
+    if (!motionTarget) {
+        return;
+    }
+
+    trigger.addEventListener("click", () => {
+        motionTarget.classList.add("motion-reset");
+    });
+
+    motionTarget.addEventListener("pointerleave", () => {
+        motionTarget.classList.remove("motion-reset");
+    });
+});

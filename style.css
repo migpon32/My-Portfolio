@@ -11,7 +11,7 @@
     --shadow: 0 5px 8px rgba(0, 0, 0, 0.28);
     --soft-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
     --container: 1200px;
-    --transition: 0.22s ease;
+    --transition: 0.45s ease;
 }
 
 * {
@@ -27,8 +27,8 @@ html {
 body {
     background: var(--white);
     color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.25;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    line-height: 1.55;
 }
 
 img {
@@ -116,6 +116,29 @@ section {
     transform-origin: left;
 }
 
+.nav-cv-button {
+    align-items: center;
+    background: var(--accent, #087f73);
+    border: 1px solid var(--accent, #087f73);
+    border-radius: 999px;
+    color: var(--white);
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 0.92rem;
+    font-weight: 600;
+    justify-content: center;
+    padding: 11px 19px;
+    transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.nav-cv-button:hover,
+.nav-cv-button:focus-visible {
+    background: #09665d;
+    box-shadow: 0 6px 16px rgba(8, 127, 115, 0.25);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
 .nav-toggle {
     background: transparent;
     display: none;
@@ -179,8 +202,9 @@ section {
 .hero-copy h1 {
     color: var(--white);
     font-size: 3.5rem;
-    font-weight: 800;
-    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
     margin-bottom: 18px;
 }
 
@@ -272,8 +296,9 @@ section {
 .section-heading h2 {
     color: var(--text);
     font-size: 3.45rem;
-    font-weight: 800;
-    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
 }
 
 .about-copy h2 {
@@ -283,7 +308,7 @@ section {
 .about-copy p {
     color: #171719;
     font-size: 1.32rem;
-    line-height: 1.18;
+    line-height: 1.65;
     max-width: 490px;
 }
 
@@ -313,7 +338,7 @@ section {
 .section-heading p {
     color: #161619;
     font-size: 1rem;
-    line-height: 1.35;
+    line-height: 1.6;
     margin-top: 9px;
 }
 
@@ -356,6 +381,16 @@ section {
     outline-offset: 4px;
 }
 
+/* Keep keyboard/click focus visible without leaving cards raised. */
+.certificate-card:focus-within {
+    transform: none;
+}
+
+.motion-reset,
+.motion-reset img {
+    transform: none !important;
+}
+
 .certificate-card img {
     aspect-ratio: 1;
     align-self: center;
@@ -374,22 +409,22 @@ section {
 .certificate-content h3 {
     color: var(--text);
     font-size: 1.08rem;
-    font-weight: 700;
-    line-height: 1.28;
+    font-weight: 600;
+    line-height: 1.4;
     margin-bottom: 6px;
 }
 
 .certificate-content p {
     color: #1f2028;
     font-size: 0.95rem;
-    line-height: 1.25;
+    line-height: 1.5;
 }
 
 .certificate-content span {
     color: #1f2028;
     display: block;
     font-size: 0.95rem;
-    line-height: 1.25;
+    line-height: 1.5;
     margin-top: auto;
 }
 
@@ -482,15 +517,16 @@ section {
 .project-content h3 {
     color: #061225;
     font-size: 1.25rem;
-    font-weight: 800;
-    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
     margin-bottom: 12px;
 }
 
 .project-content p {
     color: #5c6d7e;
     font-size: 0.98rem;
-    line-height: 1.75;
+    line-height: 1.7;
     margin-bottom: 18px;
 }
 
@@ -498,7 +534,7 @@ section {
     color: #25364a;
     display: inline-flex;
     font-size: 0.95rem;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1;
     transition: color var(--transition), transform var(--transition);
 }
@@ -579,7 +615,7 @@ section {
 .skill-item span {
     color: var(--text);
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 600;
     margin-top: 14px;
 }
 
@@ -674,28 +710,43 @@ section {
     background: #f8f9fb;
     border: 1px solid var(--line);
     border-radius: 18px;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     padding: 30px;
+    min-width: 0;
+    width: 100%;
 }
 
 .contact-form h3 {
     color: var(--text);
     font-size: 1.65rem;
+    grid-column: 1 / -1;
     margin: 0;
 }
 
 .contact-form > p {
     color: var(--muted);
+    grid-column: 1 / -1;
     line-height: 1.55;
     margin: -4px 0 10px;
+}
+
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.contact-field-wide,
+.contact-form button {
+    grid-column: 1 / -1;
 }
 
 .contact-form label {
     color: var(--text);
     font-weight: 700;
-    margin-top: 6px;
 }
 
 .contact-form label span {
@@ -714,7 +765,7 @@ section {
 }
 
 .contact-form textarea {
-    min-height: 130px;
+    min-height: 110px;
     resize: vertical;
 }
 
@@ -784,6 +835,11 @@ section {
 
     .nav-toggle {
         display: block;
+    }
+
+    .nav-cv-button {
+        font-size: 0.82rem;
+        padding: 9px 13px;
     }
 
     .nav-menu {
@@ -1031,5 +1087,181 @@ section {
 
     .contact-list {
         gap: 16px;
+    }
+
+    .contact-form {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 18px;
+    }
+
+    .contact-form h3,
+    .contact-form > p,
+    .contact-field-wide,
+    .contact-form button {
+        grid-column: 1;
+    }
+
+    .contact-form h3 {
+        font-size: 1.35rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        font-size: 0.96rem;
+        padding: 12px 13px;
+    }
+
+    .contact-form textarea {
+        min-height: 116px;
+    }
+}
+
+/* Subtle polish and interaction states */
+:root {
+    --accent: #087f73;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.site-header {
+    background: rgba(31, 31, 33, 0.97);
+    backdrop-filter: blur(10px);
+}
+
+.brand,
+.nav-menu a {
+    transition: color var(--transition), transform var(--transition);
+}
+
+.brand:hover,
+.nav-menu a:hover,
+.nav-menu a:focus-visible,
+.nav-menu a.active {
+    color: #a8e4da;
+}
+
+.hero {
+    background: radial-gradient(ellipse at 82% 14%, #3b4446 0, transparent 38%), linear-gradient(125deg, #222326, #303135 68%, #25272a);
+}
+
+.hero-photo {
+    box-shadow: none;
+    transition: box-shadow 0.55s ease, transform 0.55s ease;
+}
+
+.hero-photo img {
+    transition: transform 0.65s ease;
+}
+
+.hero-photo:hover {
+    box-shadow: none;
+}
+
+.hero-photo:hover img {
+    transform: scale(1.045);
+}
+
+.certificate-card,
+.project-card,
+.skill-item {
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition), background var(--transition);
+}
+
+.certificate-card:hover,
+.certificate-card:focus-visible,
+.skill-item:hover {
+    border-color: var(--accent);
+    box-shadow: 0 16px 32px rgba(8, 127, 115, 0.13);
+}
+
+.certificate-card img,
+.project-card img,
+.skill-item img {
+    transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.certificate-card:hover img,
+.skill-item:hover img {
+    transform: scale(1.06);
+}
+
+.project-card {
+    border-radius: 16px;
+}
+
+.project-card:hover {
+    border-color: rgba(8, 127, 115, 0.55);
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.14);
+}
+
+.project-card:hover img {
+    transform: scale(1.035);
+}
+
+.project-filter a.active,
+.project-filter a:hover,
+.project-filter a:focus-visible,
+.project-link:hover,
+.project-link:focus-visible {
+    color: var(--accent);
+}
+
+.contact-item:hover,
+.contact-item:focus-visible {
+    color: var(--accent);
+    opacity: 1;
+    transform: translateX(5px);
+}
+
+.contact-form {
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.contact-form:focus-within {
+    border-color: rgba(8, 127, 115, 0.55);
+    box-shadow: 0 16px 40px rgba(8, 127, 115, 0.1);
+}
+
+.contact-form input,
+.contact-form textarea {
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(8, 127, 115, 0.12);
+    outline: none;
+}
+
+.contact-form button {
+    background: linear-gradient(100deg, #087f73, #09665d);
+    transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.contact-form button:hover,
+.contact-form button:focus-visible {
+    box-shadow: 0 8px 18px rgba(8, 127, 115, 0.25);
+    transform: translateY(-2px);
+}
+
+.nav-cv-button:focus,
+.project-link:focus,
+.contact-form button:focus {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.45s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.45s !important;
     }
 }
