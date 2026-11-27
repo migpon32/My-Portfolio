@@ -56,3 +56,21 @@ const sectionObserver = new IntersectionObserver((entries) => {
 });
 
 sections.forEach((section) => sectionObserver.observe(section));
+
+const contactForm = document.querySelector("#contact-form");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(contactForm);
+        const name = String(formData.get("name")).trim();
+        const senderEmail = String(formData.get("email")).trim();
+        const subject = String(formData.get("subject")).trim() || `Portfolio message from ${name}`;
+        const message = String(formData.get("message")).trim();
+        const body = `${message}\n\nFrom: ${name}\nEmail: ${senderEmail}`;
+        const mailto = `mailto:islesmiguelponce57@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        window.location.href = mailto;
+    });
+}

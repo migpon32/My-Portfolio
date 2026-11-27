@@ -292,7 +292,7 @@
                     <p>This is what I usually use when I am making web or mobile projects, and when creating 2D games</p>
                 </div>
 
-                <div class="skills-showcase" aria-label="HTML, CSS, JavaScript, Figma, C#, Unity, and Python logos">
+                <div class="skills-showcase" aria-label="HTML, CSS, JavaScript, Figma, C#, Unity, Python, and Photoshop logos">
                     <div class="skills-grid">
                         <div class="skill-item">
                             <img src="icon/html.png" alt="HTML logo">
@@ -321,6 +321,10 @@
                         <div class="skill-item">
                             <img src="icon/python.png" alt="Python logo">
                             <span>Python</span>
+                        </div>
+                        <div class="skill-item">
+                            <img src="icon/photoshop.png" alt="Adobe Photoshop logo">
+                            <span>Photoshop</span>
                         </div>
                     </div>
                 </div>
@@ -355,7 +359,19 @@
                         
                     </div>
 
-                    <img src="assets/contact-person-video.jpg" alt="Miguel Ponce C. Isles black and white portrait" class="contact-photo">
+                    <form class="contact-form" id="contact-form">
+                        <h3>Send a Direct Message</h3>
+                        <p>Write your message below and it will open in your email app, ready to send.</p>
+                        <label for="contact-name">Your Name <span aria-hidden="true">*</span></label>
+                        <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Name" required>
+                        <label for="contact-email">Your Email Address <span aria-hidden="true">*</span></label>
+                        <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+                        <label for="contact-subject">Subject</label>
+                        <input id="contact-subject" name="subject" type="text" placeholder="What would you like to talk about?">
+                        <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+                        <textarea id="contact-message" name="message" rows="5" placeholder="Type your message..." required></textarea>
+                        <button type="submit">Send Message <span aria-hidden="true">➤</span></button>
+                    </form>
                 </div>
             </div>
         </section>
